@@ -16,6 +16,8 @@
   --color-sheet: #fdfcfc; /* marketing page ground (after elevenlabs.io); cards on it use canvas */
   --color-canvas: #f5f4f2;
   --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-subtle: #fafaf9;
   --color-recessed: #edece9;
   --color-muted: #f2f1ef;
 
@@ -25,6 +27,12 @@
   --color-ink-3: #9b9a96;
   --color-line: rgb(10 10 10 / 0.07);
   --color-line-strong: rgb(10 10 10 / 0.14);
+
+  /* Text hierarchy — semantic aliases for clarity */
+  --color-text-primary: var(--color-ink);
+  --color-text-secondary: var(--color-ink-2);
+  --color-text-tertiary: var(--color-ink-3);
+  --color-text-inverse: var(--color-on-brand);
 
   /* Brand: primary buttons. Ink unless an organization's brand kit sets a
      color on the pages candidates see (lib/brand.ts). */
@@ -36,6 +44,17 @@
   --color-caution: #b7791f;
   --color-critical: #d14d41;
   --color-info: #4f7fb8;
+
+  /* Status background tints (10% opacity) */
+  --color-positive-bg: color-mix(in oklab, var(--color-positive), transparent 90%);
+  --color-caution-bg: color-mix(in oklab, var(--color-caution), transparent 90%);
+  --color-critical-bg: color-mix(in oklab, var(--color-critical), transparent 90%);
+  --color-info-bg: color-mix(in oklab, var(--color-info), transparent 90%);
+
+  /* Interactive state surfaces */
+  --color-hover-surface: color-mix(in oklab, var(--color-surface), var(--color-ink) 4%);
+  --color-active-surface: color-mix(in oklab, var(--color-surface), var(--color-ink) 8%);
+  --color-focus-ring: var(--color-line-strong);
 
   /* Type scale — UI band (fine steps) + display band (large steps), 4px line grid */
   --text-2xs: 11px;
@@ -71,42 +90,68 @@
   --text-6xl--line-height: 72px;
   --text-6xl--letter-spacing: -0.04em;
 
+  /* Display scale aliases */
+  --text-display-sm: var(--text-2xl);
+  --text-display-sm--line-height: var(--text-2xl--line-height);
+  --text-display-sm--letter-spacing: var(--text-2xl--letter-spacing);
+  --text-display-md: var(--text-3xl);
+  --text-display-md--line-height: var(--text-3xl--line-height);
+  --text-display-md--letter-spacing: var(--text-3xl--letter-spacing);
+  --text-display-lg: var(--text-4xl);
+  --text-display-lg--line-height: var(--text-4xl--line-height);
+  --text-display-lg--letter-spacing: var(--text-4xl--letter-spacing);
+  --text-display-xl: var(--text-5xl);
+  --text-display-xl--line-height: var(--text-5xl--line-height);
+  --text-display-xl--letter-spacing: var(--text-5xl--letter-spacing);
+
   /* Radii — pill = press, field = type, card = contain */
   --radius-box: 5px; /* checkbox */
-  --radius-field: 8px;
-  --radius-card: 12px;
+  --radius-field: 10px;
+  --radius-pill: 6px;
+  --radius-card: 14px;
   --radius-dialog: 16px;
+  --radius-sheet: 18px;
   --radius-media: 24px;
 
   /* Elevation — only floating things get a shadow */
-  --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.04);
-  --shadow-lift: 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  --shadow-xs: 0 1px 2px rgba(0 0 0 / 0.04);
+  --shadow-sm: 0 4px 8px -2px rgba(0 0 0 / 0.08);
+  --shadow-md: 0 8px 24px -8px rgba(0 0 0 / 0.10);
+  --shadow-lg: 0 16px 48px -16px rgba(0 0 0 / 0.12);
+  --shadow-xl: 0 24px 64px -24px rgba(0 0 0 / 0.14);
+
+  /* Legacy shadow aliases (preserved for compatibility) */
+  --shadow-float: var(--shadow-lg);
+  --shadow-lift: var(--shadow-md);
 
   /* Selected state — a 1px gray stroke on a surface, never a heavy ink ring */
   --color-selected: rgb(10 10 10 / 0.2);
 
-  /* Motion — the transitions.dev scale (docs/09 §9). Match on usage, not number.
-     Retuned 2026-09-25 to feel smoother: an ease-out cubic in place of the
-     quint (less of the move in the first frames), and each duration about a
-     quarter longer. */
+  /* Motion — the transitions.dev scale (docs/09 §9). */
   --ease-standard: cubic-bezier(0.33, 1, 0.68, 1); /* open/close, slide, resize, position */
   --ease-smooth: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-smooth-out: cubic-bezier(0.32, 0, 0.67, 0); /* ease-smooth reversed: an exit that replays its entrance */
-  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1); /* pop open: badges, digits, toggle */
-  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1); /* bouncy hover-out */
+  --ease-expressive: cubic-bezier(0.34, 1.36, 0.64, 1); /* pop open: badges, digits, toggle */
+  --ease-expressive-strong: cubic-bezier(0.34, 3.85, 0.64, 1); /* bouncy hover-out */
   --ease-ios: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-exit: cubic-bezier(0.32, 0, 0.67, 0);
 }
 
 :root {
+  --duration-instant: 80ms; /* hover, press feedback */
   --duration-stagger: 50ms; /* per-item stagger offset */
   --duration-micro: 100ms; /* tooltip/path delay, shake segment */
-  --duration-quick: 200ms; /* menu/modal close, text swap, tooltip in */
-  --duration-fast: 320ms; /* icon swap, menu/modal open, tabs sliding */
-  --duration-medium: 420ms; /* panel close, toast close, toggle */
+  --duration-fast: 160ms; /* menu/modal close, text swap, tooltip in */
+  --duration-base: 240ms; /* modal, drawer, tabs */
+  --duration-smooth: 320ms; /* panel slide, complex transitions */
   --duration-slow: 480ms; /* panel open, content reveal */
   --duration-very-slow: 600ms; /* emphasis: digits, text reveal, success, charts */
   --blur-small: 2px;
   --blur-medium: 3px;
+
+  /* Legacy duration aliases (preserved for compatibility) */
+  --duration-quick: var(--duration-fast);
+  --duration-medium: var(--duration-smooth);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -117,6 +162,8 @@
   --color-sheet: #0a0a09;
   --color-canvas: #0f0f0e;
   --color-surface: #1a1a19;
+  --color-surface-elevated: #1e1e1d;
+  --color-surface-subtle: #161615;
   --color-recessed: #232321;
   --color-muted: #262624;
   --color-ink: #f5f4f2;
@@ -128,6 +175,10 @@
   --color-caution: #d9a441;
   --color-critical: #ec7064;
   --color-info: #7aa5d8;
+
+  /* Dark mode interactive surfaces */
+  --color-hover-surface: color-mix(in oklab, var(--color-surface), var(--color-ink) 6%);
+  --color-active-surface: color-mix(in oklab, var(--color-surface), var(--color-ink) 12%);
 }
 
 /* Marketing hero wash — a cool breath fading into the canvas */
@@ -647,7 +698,7 @@ body:has([data-drawer-intercepted]) [data-drawer-standalone] {
 
 /* Avatar stack — hovered avatar lifts; neighbours follow at 45% */
 .t-stack > * {
-  transition: transform 320ms var(--ease-bounce-strong);
+  transition: transform 320ms var(--ease-expressive-strong);
 }
 .t-stack > *:hover {
   transform: translateY(-4px) scale(1.05);

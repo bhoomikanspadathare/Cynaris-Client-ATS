@@ -28,6 +28,7 @@ export function StatusDot({ tone = 'neutral', className }: { tone?: Tone; classN
 /**
  * xs pill badge. `muted` fill on a surface, `surface` fill on the canvas
  * (pass onCanvas). A tone adds a status dot; the text stays ink.
+ * Cynaris: uses status background tints for toned badges, tighter radius.
  */
 export function Badge({
   children,
@@ -43,12 +44,23 @@ export function Badge({
   wrap?: boolean;
   className?: string;
 }) {
+  const toneBg = tone
+    ? tone === 'positive'
+      ? 'bg-[var(--color-positive-bg)] text-[var(--color-positive)]'
+      : tone === 'caution'
+      ? 'bg-[var(--color-caution-bg)] text-[var(--color-caution)]'
+      : tone === 'critical'
+      ? 'bg-[var(--color-critical-bg)] text-[var(--color-critical)]'
+      : 'bg-[var(--color-info-bg)] text-[var(--color-info)]'
+    : '';
+
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs text-ink-2',
+        'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium',
         wrap ? 'min-h-6 whitespace-normal rounded-[12px] py-1' : 'h-6 whitespace-nowrap',
-        onCanvas ? 'bg-surface' : 'bg-muted',
+        onCanvas ? 'bg-surface' : 'bg-muted text-ink-2',
+        toneBg,
         className,
       )}
     >
@@ -75,7 +87,7 @@ export function Card({
       className={cn(
         'rounded-card bg-surface',
         interactive &&
-          'transition-shadow duration-200 ease-[var(--ease-standard)] hover:shadow-lift',
+          'transition-shadow duration-200 ease-[var(--ease-standard)] hover:shadow-md',
         className,
       )}
     >
@@ -95,18 +107,17 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    // min-h-5 fits an icon in the title (Candidate match's bot) without
-    // pushing that column's content lower than its neighbour's
-    <div className={cn('mb-3 flex min-h-5 items-center justify-between gap-3', className)}>
-      <h2 className="text-xs font-medium text-ink-2">{title}</h2>
+    <div className={cn('mb-3 flex min-h-6 items-center justify-between gap-3', className)}>
+      <h2 className="text-xs font-medium text-ink-2 uppercase tracking-[0.01em]">{title}</h2>
       {action}
     </div>
   );
 }
 
 /**
- * Filter chip: white pill; selected adds the 1px gray stroke and full ink
- * (docs/09 §8). Link when href is given.
+ * Filter chip: white pill; selected adds the 1px gray stroke and full ink.
+ * Link when href is given.
+ * Cynaris: tighter pill radius (--radius-pill), refined hover states.
  */
 export function Chip({
   children,
@@ -130,8 +141,8 @@ export function Chip({
     selected
       ? 'is-selected'
       : onSurface
-        ? 'bg-muted text-ink-2 hover:text-ink'
-        : 'bg-surface text-ink-2 hover:text-ink',
+      ? 'bg-muted text-ink-2 hover:bg-[var(--color-hover-surface)] hover:text-ink'
+      : 'bg-surface text-ink-2 hover:bg-[var(--color-hover-surface)] hover:text-ink',
     className,
   );
   if (href)
@@ -149,9 +160,9 @@ export function Chip({
 
 /**
  * Segmented control — recessed pill track with a white thumb that slides
- * to the active option (transitions.dev "tabs sliding": 250ms smooth-out on
- * transform + width). Until the first measure, the active option paints
+ * to the active option. Until the first measure, the active option paints
  * its own fill so server HTML never flashes an empty track.
+ * Cynaris: uses --radius-pill for track, --shadow-xs for thumb, refined timing.
  */
 export function Segmented<T extends string>({
   items,
@@ -200,7 +211,7 @@ export function Segmented<T extends string>({
       {thumb ? (
         <span
           aria-hidden
-          className="absolute inset-y-[3px] left-0 rounded-full bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.06)] transition-[transform,width] duration-[var(--duration-fast)] ease-[var(--ease-smooth)]"
+          className="absolute inset-y-[3px] left-0 rounded-full bg-surface shadow-xs transition-[transform,width] duration-[var(--duration-base)] ease-[var(--ease-smooth)]"
           style={{ width: thumb.w, transform: `translateX(${thumb.x}px)` }}
         />
       ) : null}
@@ -209,7 +220,7 @@ export function Segmented<T extends string>({
         const cls = cn(
           'relative z-[1] inline-flex h-full flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm transition-colors duration-[var(--duration-fast)] ease-[var(--ease-smooth)]',
           active ? 'text-ink' : 'text-ink-2 hover:text-ink',
-          active && !thumb && 'bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.06)]',
+          active && !thumb && 'bg-surface shadow-xs',
         );
         const setRef = (el: HTMLElement | null) => {
           if (el) refs.current.set(item.value, el);
