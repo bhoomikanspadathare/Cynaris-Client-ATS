@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   BarChart3,
+  BookOpen,
   Briefcase,
   CalendarDays,
   Inbox,
@@ -41,6 +42,7 @@ const nav = [
   { href: '/newsletters', label: 'Newsletters', icon: Newspaper },
   { href: '/reports', label: 'Reports', icon: BarChart3 },
   { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/ux-documentation', label: 'UX Documentation', icon: BookOpen },
 ];
 
 export function Sidebar({

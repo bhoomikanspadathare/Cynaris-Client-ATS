@@ -55,7 +55,10 @@ const nextConfig: NextConfig = {
   // Dev only: let `next dev` serve its chunks to LAN devices (phone, other
   // machines). Without this, Next blocks non-localhost origins and every
   // page sits on its skeleton because client data loaders never run.
-  allowedDevOrigins: ['192.168.*.*', '*.local'],
+  allowedDevOrigins: ['192.168.*.*', '*.local', '*.run.app'],
+  deprecated: {
+    looseRouteMatching: true,
+  },
   experimental: {
     serverActions: { bodySizeLimit: '8mb' }, // resume uploads
     staleTimes: { dynamic: 60, static: 180 },
