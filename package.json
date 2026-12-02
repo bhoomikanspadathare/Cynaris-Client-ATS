@@ -5,7 +5,7 @@
   "license": "AGPL-3.0-only",
   "description": "Open source Applicant Tracking System — Lever feature parity, built on Next.js + Neon + Vercel.",
   "scripts": {
-    "dev": "next dev --turbo -p 3000 -H 0.0.0.0",
+    "dev": "node -e \"const {spawn}=require('node:child_process');const a=[];const r=process.argv.slice(1);for(let i=0;i<r.length;i++){const v=r[i];if(v==='--host'){a.push('-H',r[i+1]&&!r[i+1].startsWith('-')?r[++i]:'0.0.0.0');}else if(v.startsWith('--host=')){a.push('-H',v.slice(7)||'0.0.0.0');}else{a.push(v);}}if(!a.some(x=>/^(?:-p|--port)(?:=|$)/.test(x)))a.push('-p','3000');if(!a.some(x=>/^(?:-H|--hostname)(?:=|$)/.test(x)))a.push('-H','0.0.0.0');const c=spawn(process.execPath,[require.resolve('next/dist/bin/next'),'dev','--turbo',...a],{stdio:'inherit'});for(const s of['SIGINT','SIGTERM'])process.on(s,()=>c.kill(s));c.on('exit',(code,sig)=>process.exit(sig?1:(code??0)));\" --",
     "build": "prisma generate && next build",
     "vercel-build": "prisma generate && node scripts/migrate.mjs && next build",
     "start": "next start",
